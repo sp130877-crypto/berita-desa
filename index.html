@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Berita Desa Sukamaju — Portal Informasi Desa</title>
+<title>Berita Desa Sukamaju</title>
 <style>
   :root{
     --hijau:#15803d; --hijau-tua:#166534; --krem:#f8faf5;
@@ -16,28 +16,19 @@
 
   /* ===== HEADER ===== */
   header{background:var(--hijau);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;max-width:1080px;margin:0 auto}
+  .nav{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
   .logo{font-size:1.25rem;font-weight:700;display:flex;align-items:center;gap:8px}
-  nav.menu{display:flex;gap:22px}
-  nav.menu a{color:#dcfce7;font-weight:500}
-  nav.menu a:hover{color:#fff}
-  .menu-toggle{display:none;background:none;border:none;color:#fff;font-size:1.6rem;cursor:pointer}
-
-  /* ===== HERO ===== */
-  .hero{background:linear-gradient(135deg,var(--hijau),var(--hijau-tua));color:#fff;text-align:center;padding:70px 20px}
-  .hero h1{font-size:2.2rem;margin-bottom:10px}
-  .hero p{color:#dcfce7;max-width:560px;margin:0 auto}
-
-  /* ===== SECTION UMUM ===== */
-  section{padding:55px 0}
-  h2.judul{font-size:1.6rem;color:var(--hijau-tua);margin-bottom:6px}
-  .garis{width:60px;height:4px;background:var(--hijau);border-radius:2px;margin-bottom:28px}
+  .jam{font-size:.85rem;color:#dcfce7}
 
   /* ===== BERITA ===== */
+  section{padding:40px 0}
+  h2.judul{font-size:1.6rem;color:var(--hijau-tua);margin-bottom:6px}
+  .garis{width:60px;height:4px;background:var(--hijau);border-radius:2px;margin-bottom:26px}
   .grid-berita{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
   .kartu{background:var(--kartu);border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08);transition:transform .2s}
   .kartu:hover{transform:translateY(-4px)}
-  .kartu .sampul{height:150px;display:flex;align-items:center;justify-content:center;font-size:3rem;text-align:center}
+  .kartu .sampul{height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:3rem;text-align:center}
+  .kartu .sampul small{font-size:.8rem;color:#9ca3af}
   .kartu .isi{padding:18px}
   .kartu .kategori{display:inline-block;background:#dcfce7;color:var(--hijau-tua);font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:8px}
   .kartu h3{font-size:1.05rem;margin-bottom:6px}
@@ -54,34 +45,12 @@
   .kartu .media.emb{background:#fff;height:auto}
   .kartu .media.emb iframe{max-width:100%!important}
 
-  /* ikon sosmed */
-  .sosmed{display:flex;gap:12px;justify-content:center;margin-top:14px;flex-wrap:wrap}
-  .sosmed a{display:inline-block;background:#fff;color:var(--hijau-tua);font-weight:600;
-            padding:10px 22px;border-radius:99px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
-
-  /* ===== PENGUMUMAN ===== */
-  .daftar-pengumuman{background:var(--kartu);border-left:4px solid var(--hijau);border-radius:8px;padding:16px 20px;margin-bottom:12px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
-  .daftar-pengumuman strong{color:var(--hijau-tua)}
-
-  /* ===== PROFIL ===== */
-  .profil-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
-  .profil-grid .peta{background:#e2e8f0;border-radius:12px;height:260px;display:flex;align-items:center;justify-content:center;color:#64748b}
-  table.stat td{padding:8px 0}
-  table.stat td:first-child{color:var(--abu);width:180px}
-
-  /* ===== KONTAK ===== */
-  .kontak{background:var(--hijau);color:#fff;text-align:center;border-radius:16px;padding:40px 20px}
-  .kontak a.tombol{display:inline-block;background:#fff;color:var(--hijau-tua);font-weight:700;padding:12px 28px;border-radius:99px;margin-top:16px}
-
   footer{background:var(--hijau-tua);color:#bbf7d0;text-align:center;padding:22px;font-size:.9rem}
 
   /* ===== HP ===== */
-  @media(max-width:768px){
-    .menu-toggle{display:block}
-    nav.menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--hijau-tua);flex-direction:column;padding:16px 20px;gap:14px}
-    nav.menu.aktif{display:flex}
-    .profil-grid{grid-template-columns:1fr}
-    .hero h1{font-size:1.6rem}
+  @media(max-width:600px){
+    .grid-berita{grid-template-columns:1fr}
+    section{padding:28px 0}
   }
 </style>
 </head>
@@ -90,76 +59,23 @@
 <header>
   <div class="nav">
     <div class="logo">🏡 <span>Berita Desa Sukamaju</span></div>
-    <button class="menu-toggle" onclick="document.getElementById('menu').classList.toggle('aktif')">☰</button>
-    <nav class="menu" id="menu">
-      <a href="#beranda">Beranda</a>
-      <a href="#pengumuman">Pengumuman</a>
-      <a href="#berita">Berita</a>
-      <a href="#profil">Profil</a>
-      <a href="#kontak">Kontak</a>
-    </nav>
+    <div class="jam" id="jam"></div>
   </div>
 </header>
 
 <main>
-  <!-- HERO -->
-  <div class="hero" id="beranda">
-    <h1>Selamat Datang di Portal Berita Desa Sukamaju</h1>
-    <p>Sumber informasi terpercaya untuk warga: berita desa, pengumuman resmi, kegiatan gotong royong, dan perkembangan pembangunan.</p>
-  </div>
-
   <div class="wadah">
-    <!-- PENGUMUMAN -->
-    <section id="pengumuman">
-      <h2 class="judul">📢 Pengumuman Desa</h2>
-      <div class="garis"></div>
-      <div id="isi-pengumuman"></div>
-    </section>
-
     <!-- BERITA -->
     <section id="berita">
       <h2 class="judul">📰 Berita Terbaru</h2>
       <div class="garis"></div>
       <div class="grid-berita" id="grid-berita"></div>
     </section>
-
-    <!-- PROFIL -->
-    <section id="profil">
-      <h2 class="judul">🏘️ Profil Desa</h2>
-      <div class="garis"></div>
-      <div class="profil-grid">
-        <div>
-          <p>Desa kami adalah desa yang asri dan maju, dengan masyarakat yang hidup rukun dan gotong royong. Pemerintah desa berkomitmen menghadirkan transparansi informasi kepada seluruh warga melalui portal ini.</p>
-          <br>
-          <table class="stat">
-            <tr><td>Kepala Desa</td><td><strong>[Nama Kepala Desa]</strong></td></tr>
-            <tr><td>Jumlah Penduduk</td><td>[xxx] jiwa</td></tr>
-            <tr><td>Jumlah KK</td><td>[xxx] keluarga</td></tr>
-            <tr><td>Luas Wilayah</td><td>[xxx] Ha</td></tr>
-            <tr><td>Alamat Kantor Desa</td><td>[Jl. Contoh No. 1]</td></tr>
-          </table>
-        </div>
-        <div class="peta">🗺️ Peta Desa (ganti dengan gambar peta/embed Google Maps)</div>
-      </div>
-    </section>
-
-    <!-- KONTAK -->
-    <section id="kontak">
-      <div class="kontak">
-        <h2>Ikuti & Hubungi Kami</h2>
-        <p>Ikuti kegiatan desa di media sosial, atau kirim kabar Anda untuk ditayangkan di portal ini.</p>
-        <div class="sosmed">
-          <a href="https://www.tiktok.com/@desasukamaju2013" target="_blank" rel="noopener">🎵 TikTok</a>
-          <a href="https://www.instagram.com/desasukamaju2013/" target="_blank" rel="noopener">📷 Instagram</a>
-        </div>
-        <a class="tombol" href="mailto:desa@contoh.id">✉️ Hubungi Kami</a>
-      </div>
-    </section>
   </div>
 </main>
 
 <footer>
-  &copy; <span id="tahun"></span> Pemerintah Desa Sukamaju — Portal Berita Desa
+  &copy; <span id="tahun"></span> Pemerintah Desa Sukamaju
 </footer>
 
 <script>
@@ -174,10 +90,10 @@
   /* ================================================================
      DATA BERITA — tiap berita pilih HANYA SATU jenis media:
        youtube:"ID"          → kode setelah watch?v=  (AUTOPLAY bisu + loop)
-       tiktok:"ID"           → angka panjang setelah /video/ (embed resmi, klik untuk play)
-       ig_reel:"KODE"        → kode setelah /reel/ (embed resmi IG, klik untuk play)
+       tiktok:"ID"           → angka panjang setelah /video/ (embed resmi, klik utk play)
+       ig_reel:"KODE"        → kode setelah /reel/ (embed resmi IG)
        ig_post:"KODE"        → kode setelah /p/ (post foto IG)
-       video_mp4:"video/x.mp4" → file video di repo (AUTOPLAY bisu + loop) ← opsional
+       video_mp4:"video/x.mp4" → file video di repo (AUTOPLAY bisu + loop)
        gambar:"gambar/x.jpg" → foto dari folder gambar
        ikon:"emoji" + warna  → tanpa media
      ================================================================ */
@@ -186,18 +102,18 @@
     { judul:"Dokumentasi Kegiatan Desa (Video)",
       kategori:"Kegiatan", tanggal:"1 Juni 2025",
       youtube:"aVe9uAcA1tU",
-      ringkasan:"Video diputar otomatis tanpa suara. Klik ikon 🔊 di dalam video untuk mengaktifkan suara." },
+      ringkasan:"Video diputar otomatis tanpa suara. Klik ikon 🔊 di dalam video untuk suara." },
 
     /* ⚠️ TIKTOK — WAJIB ID 1 video tertentu (bukan halaman akun).
-       Ambil: buka video → Bagikan → Salin tautan → buka di Chrome →
+       Buka video → Bagikan → Salin tautan → buka di Chrome →
        salin angka panjang setelah /video/ */
     { judul:"Kegiatan Desa di TikTok",
       kategori:"Kegiatan", tanggal:"30 Mei 2025",
-      tiktok:"7704169752717102356",   // ← GANTI dengan ID video asli
+      tiktok:"7301234567890123456",   // ← GANTI dengan ID video asli
       ringkasan:"Dokumentasi kegiatan desa di TikTok @desasukamaju2013." },
 
     /* ⚠️ INSTAGRAM REEL — WAJIB kode 1 reel tertentu.
-       Ambil: buka reel → ⋯ → Salin tautan → buka di Chrome →
+       Buka reel → ⋯ → Salin tautan → buka di Chrome →
        salin kode setelah /reel/ */
     { judul:"Reel Kegiatan Desa",
       kategori:"Kesehatan", tanggal:"28 Mei 2025",
@@ -216,18 +132,12 @@
       ikon:"🏪", warna:"#e0e7ff",
       ringkasan:"Pemdes bekerja sama dengan dinas terkait mengadakan pelatihan usaha bagi ibu-ibu PKK." },
 
-    /* 🎬 Contoh video lokal yang AUTOPLAY (opsional):
+    /* 🎬 Contoh video lokal AUTOPLAY (opsional, hapus tanda komentar kalau dipakai):
     { judul:"Video Kegiatan (Autoplay)",
       kategori:"Kegiatan", tanggal:"18 Mei 2025",
       video_mp4:"video/kegiatan.mp4",
       ringkasan:"Video diputar otomatis tanpa suara dan berulang." },
     */
-  ];
-
-  /* ============ DATA PENGUMUMAN ============ */
-  const pengumuman = [
-    { tanggal:"5 Juni 2025", isi:"<strong>Rapat musyawarah desa</strong> di balai desa, pukul 09.00 WIB." },
-    { tanggal:"3 Juni 2025", isi:"<strong>Pendataan ulang KTP-el</strong> silakan datang ke kantor desa." },
   ];
 
   /* ============ RENDER (tidak perlu diubah) ============ */
@@ -282,13 +192,14 @@
   loadEmbed("https://www.tiktok.com/embed.js");
   loadEmbed("https://www.instagram.com/embed.js");
 
-  document.getElementById("isi-pengumuman").innerHTML = pengumuman.map(p => `
-    <div class="daftar-pengumuman"><small>${p.tanggal}</small><br>${p.isi}</div>`).join("");
+  /* jam di header (opsional, biar terasa hidup) */
+  function tick(){
+    document.getElementById("jam").textContent =
+      new Date().toLocaleString("id-ID",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"});
+  }
+  tick(); setInterval(tick, 30000);
 
   document.getElementById("tahun").textContent = new Date().getFullYear();
-
-  document.querySelectorAll("#menu a").forEach(a =>
-    a.addEventListener("click", () => document.getElementById("menu").classList.remove("aktif")));
 </script>
 </body>
 </html>
