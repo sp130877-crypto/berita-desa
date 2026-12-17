@@ -34,9 +34,6 @@
   .garis{width:60px;height:4px;background:var(--hijau);border-radius:2px;margin-bottom:28px}
 
   /* ===== BERITA ===== */
-.kartu .media{height:180px;overflow:hidden;background:#e5e7eb}
-.kartu .media img{width:100%;height:100%;object-fit:cover;display:block}
-.kartu .media iframe{width:100%;height:100%;border:0}
   .grid-berita{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
   .kartu{background:var(--kartu);border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08);transition:transform .2s}
   .kartu:hover{transform:translateY(-4px)}
@@ -46,6 +43,14 @@
   .kartu h3{font-size:1.05rem;margin-bottom:6px}
   .kartu p{font-size:.9rem;color:var(--abu)}
   .kartu .tanggal{font-size:.8rem;color:#9ca3af;margin-top:10px}
+
+  /* media di kartu berita: gambar / youtube / tiktok / instagram */
+  .kartu .media{width:100%;overflow:hidden;background:#111}
+  .kartu .media.r16{aspect-ratio:16/9}
+  .kartu .media.r9{height:440px;display:flex;justify-content:center}
+  .kartu .media img{width:100%;height:100%;object-fit:cover;display:block}
+  .kartu .media iframe{width:100%;height:100%;border:0;display:block}
+  .kartu .media.r9 iframe{width:auto;aspect-ratio:9/16}
 
   /* ===== PENGUMUMAN ===== */
   .daftar-pengumuman{background:var(--kartu);border-left:4px solid var(--hijau);border-radius:8px;padding:16px 20px;margin-bottom:12px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
@@ -147,36 +152,64 @@
 </footer>
 
 <script>
-  // ====== DATA BERITA ======
-  // Pilih salah satu: gambar:"gambar/namafile.jpg" ATAU video:"ID-YOUTUBE" ATAU ikon emoji
+  /* ================================================================
+     DATA BERITA — untuk tiap berita pilih HANYA SATU jenis media:
+       youtube:"ID"        → video YouTube (kode setelah watch?v= atau youtu.be/)
+       tiktok:"ID"         → video TikTok  (angka panjang setelah /video/)
+       ig_reel:"KODE"      → Reel Instagram (kode setelah /reel/)
+       ig_post:"KODE"      → Post foto Instagram (kode setelah /p/)
+       gambar:"gambar/x.jpg" → foto dari folder gambar di repo
+       ikon:"emoji" + warna → tanpa media, pakai emoji
+     ================================================================ */
   const berita = [
     { judul:"Gotong Royong Bersih Desa Berlangsung Meriah",
       kategori:"Kegiatan", tanggal:"1 Juni 2025",
-      gambar:"gambar/gotong-royong.jpg",          // ← foto dari folder gambar
+      gambar:"gambar/gotong-royong.jpg",
       ringkasan:"Ratusan warga turut serta membersihkan jalan desa dan saluran air." },
 
-    { judul:"Dokumentasi Kegiatan Posyandu (Video)",
+    { judul:"Kegiatan Desa di TikTok",
+      kategori:"Kegiatan", tanggal:"30 Mei 2025",
+      tiktok:"7301234567890123456",
+      ringkasan:"Lihat dokumentasi kegiatan desa yang diunggah di TikTok." },
+
+    { judul:"Reel Kegiatan Posyandu",
       kategori:"Kesehatan", tanggal:"28 Mei 2025",
-      video:"dQw4w9WgXcQ",                        // ← ID video YouTube
-      ringkasan:"Tonton dokumentasi kegiatan Posyandu bulan ini di kanal YouTube desa." },
+      ig_reel:"CxAbCdEfGhI",
+      ringkasan:"Dokumentasi pelaksanaan Posyandu bulan ini di Instagram." },
+
+    { judul:"Dokumentasi Lengkap di YouTube",
+      kategori:"Kesehatan", tanggal:"27 Mei 2025",
+      youtube:"dQw4w9WgXcQ",
+      ringkasan:"Tonton dokumentasi kegiatan di kanal YouTube desa." },
+
+    { judul:"Peresmian Jalan Desa (Foto IG)",
+      kategori:"Pembangunan", tanggal:"25 Mei 2025",
+      ig_post:"CyZxYz12345",
+      ringkasan:"Peresmian jalan desa hasil dana desa 2025." },
 
     { judul:"Pelatihan UMKM: Pembuatan Keripik Singkong",
       kategori:"Ekonomi", tanggal:"20 Mei 2025",
-      ikon:"🏪", warna:"#e0e7ff",                 // ← tanpa gambar, pakai emoji
-      ringkasan:"Pemdes bekerja sama dengan dinas terkait mengadakan pelatihan usaha." },
+      ikon:"🏪", warna:"#e0e7ff",
+      ringkasan:"Pemdes bekerja sama dengan dinas terkait mengadakan pelatihan usaha bagi ibu-ibu PKK." },
   ];
 
-  // ====== DATA PENGUMUMAN ======
+  /* ============ DATA PENGUMUMAN ============ */
   const pengumuman = [
     { tanggal:"5 Juni 2025", isi:"<strong>Rapat musyawarah desa</strong> di balai desa, pukul 09.00 WIB." },
     { tanggal:"3 Juni 2025", isi:"<strong>Pendataan ulang KTP-el</strong> silakan datang ke kantor desa." },
   ];
 
-  // ====== RENDER ======
+  /* ============ RENDER (tidak perlu diubah) ============ */
   document.getElementById("grid-berita").innerHTML = berita.map(b => {
     let media;
-    if (b.video) {
-      media = `<div class="media"><iframe src="https://www.youtube.com/embed/${b.video}" title="${b.judul}" loading="lazy" allowfullscreen></iframe></div>`;
+    if (b.youtube || b.video) {          // video:"..." lama tetap jalan
+      media = `<div class="media r16"><iframe src="https://www.youtube.com/embed/${b.youtube||b.video}" title="${b.judul}" loading="lazy" allowfullscreen></iframe></div>`;
+    } else if (b.tiktok) {
+      media = `<div class="media r9"><iframe src="https://www.tiktok.com/embed/v2/${b.tiktok}" title="${b.judul}" loading="lazy" allowfullscreen></iframe></div>`;
+    } else if (b.ig_reel) {
+      media = `<div class="media r9"><iframe src="https://www.instagram.com/reel/${b.ig_reel}/embed" title="${b.judul}" loading="lazy"></iframe></div>`;
+    } else if (b.ig_post) {
+      media = `<div class="media r16"><iframe src="https://www.instagram.com/p/${b.ig_post}/embed" title="${b.judul}" loading="lazy"></iframe></div>`;
     } else if (b.gambar) {
       media = `<div class="media"><img src="${b.gambar}" alt="${b.judul}" loading="lazy"></div>`;
     } else {
