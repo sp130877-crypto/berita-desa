@@ -34,6 +34,9 @@
   .garis{width:60px;height:4px;background:var(--hijau);border-radius:2px;margin-bottom:28px}
 
   /* ===== BERITA ===== */
+.kartu .media{height:180px;overflow:hidden;background:#e5e7eb}
+.kartu .media img{width:100%;height:100%;object-fit:cover;display:block}
+.kartu .media iframe{width:100%;height:100%;border:0}
   .grid-berita{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
   .kartu{background:var(--kartu);border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08);transition:transform .2s}
   .kartu:hover{transform:translateY(-4px)}
@@ -144,46 +147,58 @@
 </footer>
 
 <script>
-  // ====== DATA BERITA (tambah/ubah di sini) ======
+  // ====== DATA BERITA ======
+  // Pilih salah satu: gambar:"gambar/namafile.jpg" ATAU video:"ID-YOUTUBE" ATAU ikon emoji
   const berita = [
     { judul:"Gotong Royong Bersih Desa Berlangsung Meriah",
-      kategori:"Kegiatan", ikon:"🧹", warna:"#d1fae5",
-      tanggal:"1 Juni 2025",
-      ringkasan:"Ratusan warga turut serta membersihkan jalan desa dan saluran air dalam kegiatan rutin bulanan." },
-    { judul:"Penyaluran Bantuan Sosial untuk Warga Kurang Mampu",
-      kategori:"Pemerintahan", ikon:"🎁", warna:"#fef3c7",
-      tanggal:"28 Mei 2025",
-      ringkasan:"Pemerintah desa menyalurkan bantuan sembako kepada 50 keluarga prasejahtera di seluruh RT." },
+      kategori:"Kegiatan", tanggal:"1 Juni 2025",
+      gambar:"gambar/gotong-royong.jpg",          // ← foto dari folder gambar
+      ringkasan:"Ratusan warga turut serta membersihkan jalan desa dan saluran air." },
+
+    { judul:"Dokumentasi Kegiatan Posyandu (Video)",
+      kategori:"Kesehatan", tanggal:"28 Mei 2025",
+      video:"dQw4w9WgXcQ",                        // ← ID video YouTube
+      ringkasan:"Tonton dokumentasi kegiatan Posyandu bulan ini di kanal YouTube desa." },
+
     { judul:"Pelatihan UMKM: Pembuatan Keripik Singkong",
-      kategori:"Ekonomi", ikon:"🏪", warna:"#e0e7ff",
-      tanggal:"20 Mei 2025",
-      ringkasan:"Pemdes bekerja sama dengan dinas terkait mengadakan pelatihan usaha bagi ibu-ibu PKK." },
+      kategori:"Ekonomi", tanggal:"20 Mei 2025",
+      ikon:"🏪", warna:"#e0e7ff",                 // ← tanpa gambar, pakai emoji
+      ringkasan:"Pemdes bekerja sama dengan dinas terkait mengadakan pelatihan usaha." },
   ];
 
   // ====== DATA PENGUMUMAN ======
   const pengumuman = [
-    { tanggal:"5 Juni 2025", isi:"<strong>Rapat musyawarah desa</strong> akan dilaksanakan di balai desa, pukul 09.00 WIB. Kehadiran perwakilan RT wajib." },
-    { tanggal:"3 Juni 2025", isi:"<strong>Pendataan ulang KTP-el</strong> bagi warga yang belum merekam data, silakan datang ke kantor desa jam kerja." },
+    { tanggal:"5 Juni 2025", isi:"<strong>Rapat musyawarah desa</strong> di balai desa, pukul 09.00 WIB." },
+    { tanggal:"3 Juni 2025", isi:"<strong>Pendataan ulang KTP-el</strong> silakan datang ke kantor desa." },
   ];
 
-  // ====== RENDER (jangan diubah) ======
-  document.getElementById("grid-berita").innerHTML = berita.map(b => `
-    <article class="kartu">
-      <div class="sampul" style="background:${b.warna}">${b.ikon}</div>
-      <div class="isi">
-        <span class="kategori">${b.kategori}</span>
-        <h3>${b.judul}</h3>
-        <p>${b.ringkasan}</p>
-        <div class="tanggal">🗓️ ${b.tanggal}</div>
-      </div>
-    </article>`).join("");
+  // ====== RENDER ======
+  document.getElementById("grid-berita").innerHTML = berita.map(b => {
+    let media;
+    if (b.video) {
+      media = `<div class="media"><iframe src="https://www.youtube.com/embed/${b.video}" title="${b.judul}" loading="lazy" allowfullscreen></iframe></div>`;
+    } else if (b.gambar) {
+      media = `<div class="media"><img src="${b.gambar}" alt="${b.judul}" loading="lazy"></div>`;
+    } else {
+      media = `<div class="sampul" style="background:${b.warna||"#d1e7ff"}">${b.ikon||"📰"}</div>`;
+    }
+    return `
+      <article class="kartu">
+        ${media}
+        <div class="isi">
+          <span class="kategori">${b.kategori}</span>
+          <h3>${b.judul}</h3>
+          <p>${b.ringkasan}</p>
+          <div class="tanggal">🗓️ ${b.tanggal}</div>
+        </div>
+      </article>`;
+  }).join("");
 
   document.getElementById("isi-pengumuman").innerHTML = pengumuman.map(p => `
     <div class="daftar-pengumuman"><small>${p.tanggal}</small><br>${p.isi}</div>`).join("");
 
   document.getElementById("tahun").textContent = new Date().getFullYear();
 
-  // tutup menu HP setelah klik link
   document.querySelectorAll("#menu a").forEach(a =>
     a.addEventListener("click", () => document.getElementById("menu").classList.remove("aktif")));
 </script>
