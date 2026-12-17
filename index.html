@@ -37,26 +37,27 @@
   .grid-berita{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
   .kartu{background:var(--kartu);border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08);transition:transform .2s}
   .kartu:hover{transform:translateY(-4px)}
-  .kartu .sampul{height:150px;display:flex;align-items:center;justify-content:center;font-size:3rem}
+  .kartu .sampul{height:150px;display:flex;align-items:center;justify-content:center;font-size:3rem;text-align:center}
   .kartu .isi{padding:18px}
   .kartu .kategori{display:inline-block;background:#dcfce7;color:var(--hijau-tua);font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:8px}
   .kartu h3{font-size:1.05rem;margin-bottom:6px}
   .kartu p{font-size:.9rem;color:var(--abu)}
   .kartu .tanggal{font-size:.8rem;color:#9ca3af;margin-top:10px}
 
-  /* media: gambar / youtube / tiktok / instagram */
-  .kartu .media{width:100%;overflow:hidden;background:#111}
+  /* media: youtube (16:9), video vertikal (9:16), gambar, embed resmi tiktok/ig */
+  .kartu .media{width:100%;overflow:hidden;background:#000}
   .kartu .media.r16{aspect-ratio:16/9}
-  .kartu .media.r9{height:440px;display:flex;justify-content:center}
-  .kartu .media img{width:100%;height:100%;object-fit:cover;display:block}
-  .kartu .media iframe{width:100%;height:100%;border:0;display:block}
-  .kartu .media.r9 iframe{width:auto;aspect-ratio:9/16}
+  .kartu .media.r16 iframe{width:100%;height:100%;border:0;display:block}
+  .kartu .media.r16 img{width:100%;height:100%;object-fit:cover;display:block}
+  .kartu .media.r9{height:480px;display:flex;justify-content:center;background:#000}
+  .kartu .media.r9 video{height:100%;width:auto;max-width:100%}
+  .kartu .media.emb{background:#fff;height:auto}
+  .kartu .media.emb iframe{max-width:100%!important}
 
   /* ikon sosmed */
   .sosmed{display:flex;gap:12px;justify-content:center;margin-top:14px;flex-wrap:wrap}
   .sosmed a{display:inline-block;background:#fff;color:var(--hijau-tua);font-weight:600;
             padding:10px 22px;border-radius:99px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
-  .sosmed a:hover{transform:translateY(-2px)}
 
   /* ===== PENGUMUMAN ===== */
   .daftar-pengumuman{background:var(--kartu);border-left:4px solid var(--hijau);border-radius:8px;padding:16px 20px;margin-bottom:12px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
@@ -163,48 +164,64 @@
 
 <script>
   /* ================================================================
+     PENGATURAN AKUN (dipakai untuk embed TikTok & IG)
+     ================================================================ */
+  const SOSMED = {
+    tiktok: "desasukamaju2013",
+    instagram: "desasukamaju2013"
+  };
+
+  /* ================================================================
      DATA BERITA — tiap berita pilih HANYA SATU jenis media:
-       youtube:"ID"          → kode setelah watch?v=
-       tiktok:"ID"           → angka panjang setelah /video/ di 1 video tertentu
-       ig_reel:"KODE"        → kode setelah /reel/ di 1 reel tertentu
-       ig_post:"KODE"        → kode setelah /p/ di 1 post foto tertentu
+       youtube:"ID"          → kode setelah watch?v=  (AUTOPLAY bisu + loop)
+       tiktok:"ID"           → angka panjang setelah /video/ (embed resmi, klik untuk play)
+       ig_reel:"KODE"        → kode setelah /reel/ (embed resmi IG, klik untuk play)
+       ig_post:"KODE"        → kode setelah /p/ (post foto IG)
+       video_mp4:"video/x.mp4" → file video di repo (AUTOPLAY bisu + loop) ← opsional
        gambar:"gambar/x.jpg" → foto dari folder gambar
        ikon:"emoji" + warna  → tanpa media
-     ⚠️ Yang bertuliskan GANTI-... wajib diganti ID asli, kalau tidak
-        kartunya akan tampil kosong!
      ================================================================ */
   const berita = [
-    /* ✅ YouTube — sudah terisi dengan video Anda */
+    /* ✅ YouTube — autoplay bisu + loop otomatis */
     { judul:"Dokumentasi Kegiatan Desa (Video)",
       kategori:"Kegiatan", tanggal:"1 Juni 2025",
       youtube:"aVe9uAcA1tU",
-      ringkasan:"Tonton dokumentasi kegiatan Desa Sukamaju di kanal YouTube kami." },
+      ringkasan:"Video diputar otomatis tanpa suara. Klik ikon 🔊 di dalam video untuk mengaktifkan suara." },
 
-    /* ⚠️ TIKTOK — ganti angka di bawah dengan ID 1 video tertentu
-       (Bagikan → Salin tautan → buka di Chrome → ambil angka setelah /video/) */
+    /* ⚠️ TIKTOK — WAJIB ID 1 video tertentu (bukan halaman akun).
+       Ambil: buka video → Bagikan → Salin tautan → buka di Chrome →
+       salin angka panjang setelah /video/ */
     { judul:"Kegiatan Desa di TikTok",
       kategori:"Kegiatan", tanggal:"30 Mei 2025",
-      tiktok:"GANTI-ANGKA-VIDEO-TIKTOK",
-      ringkasan:"Dokumentasi kegiatan desa yang diunggah di TikTok @desasukamaju2013." },
+      tiktok:"7301234567890123456",   // ← GANTI dengan ID video asli
+      ringkasan:"Dokumentasi kegiatan desa di TikTok @desasukamaju2013." },
 
-    /* ⚠️ INSTAGRAM REEL — ganti kode di bawah dengan kode 1 reel tertentu
-       (⋯ → Salin tautan → buka di Chrome → ambil kode setelah /reel/) */
+    /* ⚠️ INSTAGRAM REEL — WAJIB kode 1 reel tertentu.
+       Ambil: buka reel → ⋯ → Salin tautan → buka di Chrome →
+       salin kode setelah /reel/ */
     { judul:"Reel Kegiatan Desa",
       kategori:"Kesehatan", tanggal:"28 Mei 2025",
-      ig_reel:"GANTI-KODE-REEL-IG",
+      ig_reel:"CxAbCdEfGhI",          // ← GANTI dengan kode reel asli
       ringkasan:"Dokumentasi kegiatan di Instagram @desasukamaju2013." },
 
-    /* ✅ Contoh berita dengan foto — hapus/tambah sesuai kebutuhan */
+    /* ⚠️ GAMBAR — nama file harus PERSIS sama dengan file di folder gambar/ */
     { judul:"Gotong Royong Bersih Desa",
       kategori:"Kegiatan", tanggal:"25 Mei 2025",
       gambar:"gambar/gotong-royong.jpg",
       ringkasan:"Warga bergotong royong membersihkan lingkungan desa." },
 
-    /* ✅ Contoh berita tanpa media (emoji) */
+    /* ✅ Contoh tanpa media (emoji) */
     { judul:"Pelatihan UMKM: Pembuatan Keripik Singkong",
       kategori:"Ekonomi", tanggal:"20 Mei 2025",
       ikon:"🏪", warna:"#e0e7ff",
       ringkasan:"Pemdes bekerja sama dengan dinas terkait mengadakan pelatihan usaha bagi ibu-ibu PKK." },
+
+    /* 🎬 Contoh video lokal yang AUTOPLAY (opsional):
+    { judul:"Video Kegiatan (Autoplay)",
+      kategori:"Kegiatan", tanggal:"18 Mei 2025",
+      video_mp4:"video/kegiatan.mp4",
+      ringkasan:"Video diputar otomatis tanpa suara dan berulang." },
+    */
   ];
 
   /* ============ DATA PENGUMUMAN ============ */
@@ -216,16 +233,22 @@
   /* ============ RENDER (tidak perlu diubah) ============ */
   document.getElementById("grid-berita").innerHTML = berita.map(b => {
     let media;
-    if (b.youtube || b.video) {
-      media = `<div class="media r16"><iframe src="https://www.youtube.com/embed/${b.youtube||b.video}" title="${b.judul}" loading="lazy" allowfullscreen></iframe></div>`;
+    if (b.youtube) {
+      const s = `https://www.youtube.com/embed/${b.youtube}?autoplay=1&mute=1&loop=1&playsinline=1&playlist=${b.youtube}`;
+      media = `<div class="media r16"><iframe src="${s}" title="${b.judul}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div>`;
     } else if (b.tiktok) {
-      media = `<div class="media r9"><iframe src="https://www.tiktok.com/embed/v2/${b.tiktok}" title="${b.judul}" loading="lazy" allowfullscreen></iframe></div>`;
+      const tt = `https://www.tiktok.com/@${SOSMED.tiktok}/video/${b.tiktok}`;
+      media = `<div class="media emb"><blockquote class="tiktok-embed" cite="${tt}" data-video-id="${b.tiktok}" data-embed-from="website" style="max-width:100%;min-width:288px;"><section><a target="_blank" title="@${SOSMED.tiktok}" href="${tt}">@${SOSMED.tiktok}</a></section></blockquote></div>`;
     } else if (b.ig_reel) {
-      media = `<div class="media r9"><iframe src="https://www.instagram.com/reel/${b.ig_reel}/embed" title="${b.judul}" loading="lazy"></iframe></div>`;
+      const ig = `https://www.instagram.com/reel/${b.ig_reel}/`;
+      media = `<div class="media emb"><blockquote class="instagram-media" data-instgrm-permalink="${ig}" data-instgrm-version="14" style="background:#fff;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);margin:1px;max-width:100%;min-width:288px;padding:0;"><a href="${ig}" target="_blank" style="display:block;padding:16px;color:#8a8a8a;">Lihat reel ini di Instagram — @${SOSMED.instagram}</a></blockquote></div>`;
     } else if (b.ig_post) {
-      media = `<div class="media r16"><iframe src="https://www.instagram.com/p/${b.ig_post}/embed" title="${b.judul}" loading="lazy"></iframe></div>`;
+      const ig = `https://www.instagram.com/p/${b.ig_post}/`;
+      media = `<div class="media emb"><blockquote class="instagram-media" data-instgrm-permalink="${ig}" data-instgrm-version="14" style="background:#fff;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);margin:1px;max-width:100%;min-width:288px;padding:0;"><a href="${ig}" target="_blank" style="display:block;padding:16px;color:#8a8a8a;">Lihat postingan ini di Instagram — @${SOSMED.instagram}</a></blockquote></div>`;
+    } else if (b.video_mp4) {
+      media = `<div class="media r9"><video src="${b.video_mp4}" controls autoplay muted loop playsinline></video></div>`;
     } else if (b.gambar) {
-      media = `<div class="media"><img src="${b.gambar}" alt="${b.judul}" loading="lazy"></div>`;
+      media = `<div class="media r16"><img src="${b.gambar}" alt="${b.judul}" loading="lazy"></div>`;
     } else {
       media = `<div class="sampul" style="background:${b.warna||"#d1e7ff"}">${b.ikon||"📰"}</div>`;
     }
@@ -240,6 +263,24 @@
         </div>
       </article>`;
   }).join("");
+
+  /* penangkal: gambar gagal dimuat → tampilkan emoji, bukan kotak kosong */
+  document.querySelectorAll("#grid-berita .media img").forEach(img => {
+    img.addEventListener("error", () => {
+      img.parentElement.innerHTML = `<div class="sampul" style="height:100%">🖼️<br><small>gambar tidak ditemukan</small></div>`;
+    });
+  });
+
+  /* muat skrip embed resmi TikTok & Instagram SETELAH kartu dirender */
+  function loadEmbed(src){
+    if (!document.querySelector(`script[src="${src}"]`)) {
+      const s = document.createElement("script");
+      s.src = src; s.async = true;
+      document.body.appendChild(s);
+    }
+  }
+  loadEmbed("https://www.tiktok.com/embed.js");
+  loadEmbed("https://www.instagram.com/embed.js");
 
   document.getElementById("isi-pengumuman").innerHTML = pengumuman.map(p => `
     <div class="daftar-pengumuman"><small>${p.tanggal}</small><br>${p.isi}</div>`).join("");
