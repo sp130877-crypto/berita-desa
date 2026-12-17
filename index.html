@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Berita Desa — Portal Informasi Desa</title>
+<title>Berita Desa Sukamaju — Portal Informasi Desa</title>
 <style>
   :root{
     --hijau:#15803d; --hijau-tua:#166534; --krem:#f8faf5;
@@ -44,13 +44,19 @@
   .kartu p{font-size:.9rem;color:var(--abu)}
   .kartu .tanggal{font-size:.8rem;color:#9ca3af;margin-top:10px}
 
-  /* media di kartu berita: gambar / youtube / tiktok / instagram */
+  /* media: gambar / youtube / tiktok / instagram */
   .kartu .media{width:100%;overflow:hidden;background:#111}
   .kartu .media.r16{aspect-ratio:16/9}
   .kartu .media.r9{height:440px;display:flex;justify-content:center}
   .kartu .media img{width:100%;height:100%;object-fit:cover;display:block}
   .kartu .media iframe{width:100%;height:100%;border:0;display:block}
   .kartu .media.r9 iframe{width:auto;aspect-ratio:9/16}
+
+  /* ikon sosmed */
+  .sosmed{display:flex;gap:12px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+  .sosmed a{display:inline-block;background:#fff;color:var(--hijau-tua);font-weight:600;
+            padding:10px 22px;border-radius:99px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+  .sosmed a:hover{transform:translateY(-2px)}
 
   /* ===== PENGUMUMAN ===== */
   .daftar-pengumuman{background:var(--kartu);border-left:4px solid var(--hijau);border-radius:8px;padding:16px 20px;margin-bottom:12px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
@@ -82,7 +88,7 @@
 
 <header>
   <div class="nav">
-    <div class="logo">🏡 <span>Berita Desa</span></div>
+    <div class="logo">🏡 <span>Berita Desa Sukamaju</span></div>
     <button class="menu-toggle" onclick="document.getElementById('menu').classList.toggle('aktif')">☰</button>
     <nav class="menu" id="menu">
       <a href="#beranda">Beranda</a>
@@ -97,7 +103,7 @@
 <main>
   <!-- HERO -->
   <div class="hero" id="beranda">
-    <h1>Selamat Datang di Portal Berita Desa</h1>
+    <h1>Selamat Datang di Portal Berita Desa Sukamaju</h1>
     <p>Sumber informasi terpercaya untuk warga: berita desa, pengumuman resmi, kegiatan gotong royong, dan perkembangan pembangunan.</p>
   </div>
 
@@ -139,8 +145,12 @@
     <!-- KONTAK -->
     <section id="kontak">
       <div class="kontak">
-        <h2>Ada informasi untuk dibagikan?</h2>
-        <p>Hubungi kantor desa atau kirim kabar Anda untuk ditayangkan di portal ini.</p>
+        <h2>Ikuti & Hubungi Kami</h2>
+        <p>Ikuti kegiatan desa di media sosial, atau kirim kabar Anda untuk ditayangkan di portal ini.</p>
+        <div class="sosmed">
+          <a href="https://www.tiktok.com/@desasukamaju2013" target="_blank" rel="noopener">🎵 TikTok</a>
+          <a href="https://www.instagram.com/desasukamaju2013/" target="_blank" rel="noopener">📷 Instagram</a>
+        </div>
         <a class="tombol" href="mailto:desa@contoh.id">✉️ Hubungi Kami</a>
       </div>
     </section>
@@ -148,45 +158,49 @@
 </main>
 
 <footer>
-  &copy; <span id="tahun"></span> Pemerintah Desa — Portal Berita Desa
+  &copy; <span id="tahun"></span> Pemerintah Desa Sukamaju — Portal Berita Desa
 </footer>
 
 <script>
   /* ================================================================
-     DATA BERITA — untuk tiap berita pilih HANYA SATU jenis media:
-       youtube:"ID"        → video YouTube (kode setelah watch?v= atau youtu.be/)
-       tiktok:"ID"         → video TikTok  (angka panjang setelah /video/)
-       ig_reel:"KODE"      → Reel Instagram (kode setelah /reel/)
-       ig_post:"KODE"      → Post foto Instagram (kode setelah /p/)
-       gambar:"gambar/x.jpg" → foto dari folder gambar di repo
-       ikon:"emoji" + warna → tanpa media, pakai emoji
+     DATA BERITA — tiap berita pilih HANYA SATU jenis media:
+       youtube:"ID"          → kode setelah watch?v=
+       tiktok:"ID"           → angka panjang setelah /video/ di 1 video tertentu
+       ig_reel:"KODE"        → kode setelah /reel/ di 1 reel tertentu
+       ig_post:"KODE"        → kode setelah /p/ di 1 post foto tertentu
+       gambar:"gambar/x.jpg" → foto dari folder gambar
+       ikon:"emoji" + warna  → tanpa media
+     ⚠️ Yang bertuliskan GANTI-... wajib diganti ID asli, kalau tidak
+        kartunya akan tampil kosong!
      ================================================================ */
   const berita = [
-    { judul:"Gotong Royong Bersih Desa Berlangsung Meriah",
+    /* ✅ YouTube — sudah terisi dengan video Anda */
+    { judul:"Dokumentasi Kegiatan Desa (Video)",
       kategori:"Kegiatan", tanggal:"1 Juni 2025",
-      gambar:"gambar/gotong-royong.jpg",
-      ringkasan:"Ratusan warga turut serta membersihkan jalan desa dan saluran air." },
+      youtube:"aVe9uAcA1tU",
+      ringkasan:"Tonton dokumentasi kegiatan Desa Sukamaju di kanal YouTube kami." },
 
+    /* ⚠️ TIKTOK — ganti angka di bawah dengan ID 1 video tertentu
+       (Bagikan → Salin tautan → buka di Chrome → ambil angka setelah /video/) */
     { judul:"Kegiatan Desa di TikTok",
       kategori:"Kegiatan", tanggal:"30 Mei 2025",
-      tiktok:"7301234567890123456",
-      ringkasan:"Lihat dokumentasi kegiatan desa yang diunggah di TikTok." },
+      tiktok:"GANTI-ANGKA-VIDEO-TIKTOK",
+      ringkasan:"Dokumentasi kegiatan desa yang diunggah di TikTok @desasukamaju2013." },
 
-    { judul:"Reel Kegiatan Posyandu",
+    /* ⚠️ INSTAGRAM REEL — ganti kode di bawah dengan kode 1 reel tertentu
+       (⋯ → Salin tautan → buka di Chrome → ambil kode setelah /reel/) */
+    { judul:"Reel Kegiatan Desa",
       kategori:"Kesehatan", tanggal:"28 Mei 2025",
-      ig_reel:"CxAbCdEfGhI",
-      ringkasan:"Dokumentasi pelaksanaan Posyandu bulan ini di Instagram." },
+      ig_reel:"GANTI-KODE-REEL-IG",
+      ringkasan:"Dokumentasi kegiatan di Instagram @desasukamaju2013." },
 
-    { judul:"Dokumentasi Lengkap di YouTube",
-      kategori:"Kesehatan", tanggal:"27 Mei 2025",
-      youtube:"dQw4w9WgXcQ",
-      ringkasan:"Tonton dokumentasi kegiatan di kanal YouTube desa." },
+    /* ✅ Contoh berita dengan foto — hapus/tambah sesuai kebutuhan */
+    { judul:"Gotong Royong Bersih Desa",
+      kategori:"Kegiatan", tanggal:"25 Mei 2025",
+      gambar:"gambar/gotong-royong.jpg",
+      ringkasan:"Warga bergotong royong membersihkan lingkungan desa." },
 
-    { judul:"Peresmian Jalan Desa (Foto IG)",
-      kategori:"Pembangunan", tanggal:"25 Mei 2025",
-      ig_post:"CyZxYz12345",
-      ringkasan:"Peresmian jalan desa hasil dana desa 2025." },
-
+    /* ✅ Contoh berita tanpa media (emoji) */
     { judul:"Pelatihan UMKM: Pembuatan Keripik Singkong",
       kategori:"Ekonomi", tanggal:"20 Mei 2025",
       ikon:"🏪", warna:"#e0e7ff",
@@ -202,7 +216,7 @@
   /* ============ RENDER (tidak perlu diubah) ============ */
   document.getElementById("grid-berita").innerHTML = berita.map(b => {
     let media;
-    if (b.youtube || b.video) {          // video:"..." lama tetap jalan
+    if (b.youtube || b.video) {
       media = `<div class="media r16"><iframe src="https://www.youtube.com/embed/${b.youtube||b.video}" title="${b.judul}" loading="lazy" allowfullscreen></iframe></div>`;
     } else if (b.tiktok) {
       media = `<div class="media r9"><iframe src="https://www.tiktok.com/embed/v2/${b.tiktok}" title="${b.judul}" loading="lazy" allowfullscreen></iframe></div>`;
